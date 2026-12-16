@@ -1,0 +1,23 @@
+{
+  "session_started_at": "2026-12-15T13:31:34.805660+00:00",
+  "base_seed": 42,
+  "generations": [
+    {
+      "generation": 0,
+      "best_fitness": 14.155,
+      "avg_fitness": 1.2366,
+      "median_fitness": 0.72,
+      "worst_fitness": 0.66,
+      "best_pipes_passed": 1,
+      "avg_pipes_passed": 0.01,
+      "species_count": 1,
+      "population_size": 100,
+      "evaluated_count": 100,
+      "cap_reached_count": 0,
+      "champion_genome_id": 28,
+      "champion_survival_time": 4.6167,
+      "duration_seconds": 2.8049,
+      "evaluations_per_sec": 35.65
+    }
+  ]
+}

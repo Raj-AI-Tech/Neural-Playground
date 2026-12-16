@@ -1,0 +1,11 @@
+{
+  "genome_id": 28,
+  "generation": 0,
+  "fitness": 14.155000000000033,
+  "pipes_passed": 1,
+  "total_nodes": 1,
+  "total_connections": 5,
+  "enabled_connections": 5,
+  "timestamp": "2026-12-15T13:31:37.630900+00:00",
+  "file": "champion_latest.pkl"
+}

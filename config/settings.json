@@ -1,0 +1,57 @@
+{
+  "display": {
+    "logical_width": 1280,
+    "logical_height": 720,
+    "window_width": 1280,
+    "window_height": 720,
+    "fullscreen": false,
+    "target_fps": 60,
+    "show_performance_hud": false,
+    "visual_effects": true
+  },
+  "audio": {
+    "master_volume": 0.8,
+    "sfx_volume": 0.85,
+    "music_enabled": false
+  },
+  "gameplay": {
+    "difficulty": "hard",
+    "game_speed": 2.0,
+    "ceiling_collision": true
+  },
+  "physics": {
+    "fixed_dt": 0.016666666666666666,
+    "gravity": 1100.0,
+    "jump_impulse": -380.0,
+    "max_fall_speed": 650.0,
+    "max_rise_speed": -500.0,
+    "bird_x": 320.0,
+    "bird_start_y": 310.0,
+    "bird_radius": 16.0,
+    "ground_height": 96.0
+  },
+  "difficulty_presets": {
+    "easy": {
+      "pipe_speed": 210.0,
+      "pipe_gap": 195.0,
+      "pipe_spacing": 360.0
+    },
+    "normal": {
+      "pipe_speed": 250.0,
+      "pipe_gap": 165.0,
+      "pipe_spacing": 320.0
+    },
+    "hard": {
+      "pipe_speed": 300.0,
+      "pipe_gap": 140.0,
+      "pipe_spacing": 285.0
+    }
+  },
+  "pipes": {
+    "width": 76.0,
+    "min_margin_top": 70.0,
+    "min_margin_bottom": 70.0,
+    "max_gap_delta": 210.0,
+    "spawn_offset_x": 160.0
+  }
+}

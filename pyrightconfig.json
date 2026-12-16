@@ -1,0 +1,21 @@
+{
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.12",
+  "include": [
+    "main.py",
+    "audio",
+    "controllers",
+    "core",
+    "game",
+    "observation",
+    "storage",
+    "tests",
+    "ui"
+  ],
+  "exclude": [
+    ".venv",
+    "**/__pycache__",
+    ".pytest_cache"
+  ]
+}
