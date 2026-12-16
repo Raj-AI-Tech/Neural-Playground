@@ -194,9 +194,13 @@ You do not need a PhD to follow the exact equations running inside this project.
 
 An AI can only learn consistently if `1` second of game time means the exact same physics on every computer. Therefore, **NEURAL PLAYGROUND** steps physics using a **fixed timestep** $\Delta t = \frac{1}{60}\text{ s} \approx 0.01667\text{ s}$ instead of raw rendering frame time:
 
-$$v_{t+1} = \text{clamp}\big(v_t + g \cdot \Delta t,\; v_{\text{rise,max}},\; v_{\text{fall,max}}\big)$$
+$$
+v_{t+1} = \text{clamp}(v_t + g \cdot \Delta t,\; v_{\text{rise,max}},\; v_{\text{fall,max}})
+$$
 
-$$y_{t+1} = y_t + v_{t+1} \cdot \Delta t$$
+$$
+y_{t+1} = y_t + v_{t+1} \cdot \Delta t
+$$
 
 Using the default constants in `config/settings.json`:
 - Gravity: $g = 1100.0\text{ px/s}^2$
@@ -226,17 +230,23 @@ Instead, `ObservationManager` extracts **5 clean, bounded, game-state numbers** 
 
 For any dense layer in `dnn/model.py`, given input vector $\mathbf{x}$, weight matrix $\mathbf{W}$, and bias vector $\mathbf{b}$:
 
-$$\mathbf{z} = \mathbf{W}\mathbf{x} + \mathbf{b}, \qquad \mathbf{a} = f(\mathbf{z})$$
+$$
+\mathbf{z} = \mathbf{W}\mathbf{x} + \mathbf{b}, \qquad \mathbf{a} = f(\mathbf{z})
+$$
 
 #### Hand-Worked Example A: Tracing One Live Bird Jump Decision
 
 Suppose the bird is currently approaching a pipe gap slightly below center and falling downward. `ObservationManager` hands its neural network these 5 inputs:
 
-$$\mathbf{x} = \begin{bmatrix} 0.65 & 0.40 & 0.30 & +0.25 & -0.05 \end{bmatrix}$$
+$$
+\mathbf{x} = [0.65,\; 0.40,\; 0.30,\; +0.25,\; -0.05]
+$$
 
 Imagine an evolved output neuron with weights $\mathbf{w}$ and bias $b$:
 
-$$\mathbf{w} = \begin{bmatrix} +0.80 & +1.50 & -0.40 & +2.00 & +1.20 \end{bmatrix}, \qquad b = -0.30$$
+$$
+\mathbf{w} = [+0.80,\; +1.50,\; -0.40,\; +2.00,\; +1.20], \qquad b = -0.30
+$$
 
 1. **Multiply each input by its weight:**
    - Bird height clue: $(0.65)(+0.80) = +0.52$
@@ -245,11 +255,11 @@ $$\mathbf{w} = \begin{bmatrix} +0.80 & +1.50 & -0.40 & +2.00 & +1.20 \end{bmatri
    - Offset below top lip: $(+0.25)(+2.00) = +0.50$
    - Offset to bottom lip: $(-0.05)(+1.20) = -0.06$
 2. **Add them up plus the bias $b$ to get weighted sum $z$:**
-   $$z = 0.52 + 0.60 - 0.12 + 0.50 - 0.06 + (-0.30) = +1.14$$
+   $z = 0.52 + 0.60 - 0.12 + 0.50 - 0.06 + (-0.30) = +1.14$
 3. **Pass $z$ through Sigmoid $\sigma(z) = \frac{1}{1 + e^{-z}}$:**
-   $$\sigma(+1.14) = \frac{1}{1 + e^{-1.14}} \approx 0.7577$$
+   $\sigma(+1.14) = \frac{1}{1 + e^{-1.14}} \approx 0.7577$
 4. **Apply the controller's jump rule (`jump_threshold = 0.50`):**
-   $$\text{Since } 0.7577 \ge 0.50 \implies \textbf{JUMP!}$$
+   Since $0.7577 \ge 0.50 \implies \textbf{JUMP!}$
 
 Now notice what happens if the bird rises safely above the center of the gap ($x_3$ becomes negative, $x_1$ becomes negative after flapping): $z$ drops below `0`, $\sigma(z)$ drops below `0.50`, and the controller switches smoothly to **`DO NOTHING`**!
 
@@ -287,7 +297,9 @@ How do we turn a Flappy Bird run into a fair evolutionary score? If we *only* re
 
 `FitnessTracker` solves both problems cleanly with two terms updated only while `alive == True`:
 
-$$\text{Fitness} = \min\!\Big(10000.0,\;\; \sum_{\text{alive steps}} 0.015 \;+\; 10.0 \times \text{pipes\_passed}\Big)$$
+$$
+\text{Fitness} = \min\left(10000.0,\; \sum_{\text{alive steps}} 0.015 + 10.0 \times \text{pipes passed}\right)
+$$
 
 - **Early-generation signal (`+0.015` per frame = `0.90` fitness/second at `60` FPS):** Separates a bird that dives straight into the ground (`0.4 s` $\rightarrow$ `0.36` fitness) from one that flies smoothly toward Pipe #1 (`2.0 s` $\rightarrow$ `1.80` fitness).
 - **Pipe breakthrough dominance (`+10.0` per unique pipe passed):** Passing just **1 pipe** (`+10.0`) outweighs over `11` seconds of empty-air survival—forcing evolution to prioritize threading gaps cleanly, while deduplication prevents double-counting the same pipe and `finalize()` locks fitness permanently upon death.
@@ -307,18 +319,15 @@ Inside the **Deep Neural Network Lab**, every training iteration measures error 
 Imagine the tiniest possible 1-weight linear neuron predicting a single target value $y_{\text{true}} = 1.0$:
 - Input $x = 2.0$, current weight $w = 0.30$, bias $b = 0.0$, learning rate $\eta = 0.10$.
 
-1. **Forward Pass:**
-   $$\hat{y} = w \cdot x = (0.30)(2.0) = 0.60$$
-2. **Compute Squared Error Loss:**
-   $$L = (\hat{y} - y_{\text{true}})^2 = (0.60 - 1.00)^2 = (-0.40)^2 = 0.16$$
+1. **Forward Pass:** $\hat{y} = w \cdot x = (0.30)(2.0) = 0.60$
+2. **Compute Squared Error Loss:** $L = (\hat{y} - y_{\text{true}})^2 = (0.60 - 1.00)^2 = (-0.40)^2 = 0.16$
 3. **Backpropagate via the Chain Rule:**
    How much does loss change if prediction changes? $\frac{\partial L}{\partial \hat{y}} = 2(\hat{y} - y_{\text{true}}) = 2(-0.40) = -0.80$.
    How much does prediction change if weight changes? $\frac{\partial \hat{y}}{\partial w} = x = 2.0$.
-   Multiply them together:
-   $$\frac{\partial L}{\partial w} = \frac{\partial L}{\partial \hat{y}} \cdot \frac{\partial \hat{y}}{\partial w} = (-0.80)(2.0) = -1.60$$
+   Multiply them together: $\frac{\partial L}{\partial w} = \frac{\partial L}{\partial \hat{y}} \cdot \frac{\partial \hat{y}}{\partial w} = (-0.80)(2.0) = -1.60$
 4. **Gradient Descent Update (`w_new = w_old - lr * grad`):**
-   $$w_{\text{new}} = 0.30 - (0.10)(-1.60) = 0.30 + 0.16 = 0.46$$
-5. **Verify Error Shrank:** With $w = 0.46$, the new prediction is $(0.46)(2.0) = 0.92$, and the new loss drops from `0.16` down to $(0.92 - 1.0)^2 = \mathbf{0.0064}$!
+   $w_{\text{new}} = 0.30 - (0.10)(-1.60) = 0.30 + 0.16 = 0.46$
+5. **Verify Error Shrank:** With $w = 0.46$, the new prediction is $(0.46)(2.0) = 0.92$, and the new loss drops from `0.16` down to $(0.92 - 1.0)^2 = 0.0064$!
 
 Mode B lets you train with three real optimizers (`dnn/optimizers.py`):
 - **SGD:** Direct step $w \leftarrow w - \eta \nabla w$.
